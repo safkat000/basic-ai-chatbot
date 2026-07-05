@@ -1,0 +1,93 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "676cdcce-2240-43b7-8bfe-0571c38dae59",
+      "name": "When chat message received",
+      "webhookId": "adb03cb0-bcd2-435f-b206-347eed3f4f99"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a chatbot. Reply to the user message :  {{ $json.chatInput }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "530f35db-8e73-4c79-b8d1-fd2d0c3252c9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "d8b0dec9-7cf2-40a0-ab94-b1015dac9291",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "dafb7ea7-362b-4e3e-aa7e-85415e8a2a73",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "594b2740f383f86389e003da797c0f58a8d00c77b41d34483b1237e4b740661f"
+  },
+  "nodeGroups": [],
+  "id": "w2KzStzg2HNLNNuv",
+  "tags": []
+}
